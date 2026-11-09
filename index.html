@@ -7,12 +7,19 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-     <!名前（ニックネーム）>
-    <h1>タスタス</h1>
-
+    <header>
+        <!名前（ニックネーム）>
+        <h1>タスタス</h1>
+        <nav>
+            <a href="#favorite food">好きな食べ物</a>
+            <a href="#schedule">１週間の予定</a>
+            <a href="#form">このページの感想を送る</a>
+        </nav>
+    </header>
+    <main>
     <h2>自己紹介</h2>
     <p>
-        最近htmlを使い始めました、、、難しい。
+        最近htmlやCSSを使い始めました、、、難しいですが楽しいですね。
     </p>
 
     <h2>趣味</h2>
@@ -22,7 +29,7 @@
         <li>ものを集める</li>
     </ul>
 
-    <h2>好きな食べ物</h2>
+    <h2 id="favorite food">好きな食べ物</h2>
     <ol>
         <li class="favorite">寿司</li>
         <li>スナック菓子</li>
@@ -32,7 +39,7 @@
     <h2>今の心情</h2>
     <a href="test2.html">お気持ち</a>
 
-    <h2>１週間の予定</h2>
+    <h2 id="schedule">１週間の予定</h2>
     <table >
         <tr>
             <th>月曜日</th>
@@ -48,7 +55,7 @@
             <td>帰宅後-インストール</td>
         </tr>
         <tr>
-            <th>水曜日</th>
+            <th>木曜日</th>
             <td>帰ってすぐご飯</td>
         </tr>
         <tr>
@@ -58,7 +65,7 @@
     </table>
 
 
-    <h2>このページの感想を送る</h2>
+    <h2 id="form">このページの感想を送る</h2>
     <form method="get">
         <dl>
             <dt><label for="name">お名前</label></dt>
@@ -78,6 +85,8 @@
         </p>
 
     </form>
+    </main>
+    <footer>© 2026 タスタス</footer>
 
 </body>
 </html>
