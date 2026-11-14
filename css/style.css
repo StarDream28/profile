@@ -31,7 +31,18 @@ main {
 nav a {
     display: inline-block;
     padding: 6px 12px;
-    background-color: #1c008d;
+    background-color: #4726cc;
     border-radius: 999px;
     color: #ffffff;
+}
+header {
+    background-color: #98e2ff;
+    padding: 5px;
+    text-align: center;
+}
+
+footer {
+    background-color: #ff9090;
+    padding: 10px;
+    text-align: center;
 }
