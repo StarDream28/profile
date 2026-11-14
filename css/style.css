@@ -4,6 +4,7 @@ body{
 h1 {
     color: #ff0000;
     font-size: 40px;
+    
 }
 h2{
     color: #0000ff;
@@ -38,11 +39,26 @@ nav a {
 header {
     background-color: #98e2ff;
     padding: 5px;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 footer {
     background-color: #ff9090;
     padding: 10px;
     text-align: center;
+}
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+header h1 { margin: 0; }
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
 }
