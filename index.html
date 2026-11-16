@@ -14,6 +14,7 @@
             <a href="#favorite-food">好きな食べ物</a>
             <a href="#schedule">１週間の予定</a>
             <a href="#form">このページの感想を送る</a>
+            <a href="#ask">質問コーナー</a>
         </nav>
     </header>
     <main>
@@ -84,8 +85,17 @@
             <button type="submit">送信する</button>
 
     </form>
+    <h2 id="ask">質問コーナー</h2>
+    <p>名前を入れて、ボタンを押してください。</p>
+    <input type="text" id="guest-name">
+    <button onclick="greet()">あいさつする</button>
+    <p>質問を入れて、ボタンを押してください。</p>
+    <input type="text" id="question">
+    <button onclick="answer()">質問する</button>
+    <p id="reply"></p>
     </main>
     <footer>© 2026 タスタス</footer>
+    <script src="js/main.js"></script>
 
 </body>
 </html>
