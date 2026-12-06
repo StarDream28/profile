@@ -69,3 +69,16 @@ function answer() {
         addMessage(message, "bot");
     }
 }
+// 天気の API の返事から、使う値だけを写した（仮のデータ）
+const weather = {
+    daily: {
+    "time": [
+      "2026-12-06",
+      "2026-12-07"
+    ],
+    "temperature_2m_max": [15.1, 16.1],
+    "temperature_2m_min": [9.8, 12.6]
+    }
+};
+console.log(weather.daily.temperature_2m_max[0]);
+console.log(weather.daily.temperature_2m_min[0]);
