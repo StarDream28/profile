@@ -19,11 +19,20 @@ function hasWord(question, words) {
     }
     return false;
 }
+function addMessage(text, who) {
+    //返事の部品（p）を作る
+    const bubble = document.createElement("p");
+    //返事の文を入れる
+    bubble.textContent = text;
+    //吹き出しの class を付ける
+    bubble.className = "bubble " + who;
+    //会話の箱に足す
+    document.getElementById("log").appendChild(bubble);
+}
 function answer() {
     const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("reply");
-    replyBox.classList.remove("unknown");
     let message = "";
+    let who = "bot";
     if (hasWord(question, hobbyWords)) {
         message = "ゲームや絵を描くことです。";
     } else if (hasWord(question, likegameWords)){
@@ -44,11 +53,10 @@ function answer() {
         message = "犬が好きです。";
     } else {
         message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
+        who = "bot unknown";
     }
-    replyBox.textContent = message;
-     const bubble = document.createElement("p");
-    bubble.textContent = "タスタス：" + message;
-    bubble.classList.add("bubble");
+    addMessage(question, "user");
+    addMessage(message, who);
+    //会話の箱に足す
     document.getElementById("log").appendChild(bubble);   
 }
