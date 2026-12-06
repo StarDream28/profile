@@ -7,7 +7,20 @@ const likesusiWords = ["寿司", "好きな寿司", "ネタ", "好きなネタ"]
 const hometownWords = ["出身", "どこから"];
 const yumeijinWords = ["好きな有名人", "好きな芸能人"]
 
-const hobbyRule = { words: hobbyWords, reply: "ゲームや絵を描くことです。" };
+const rules = [
+    { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "ゴーヤが苦手です。" },
+    { words: hobbyWords, reply: "ゲームや絵を描くことです。" },
+    { words: foodWords, reply: "寿司です。" },
+    { words: likegameWords, reply: "カービィです。" },
+    { words: yasumiWords, reply: "家でゴロゴロしています。" },
+    { words: likesusiWords, reply: "マグロです。" },
+    { words: yumeijinWords, reply: "ジェラードンが好きです。" },
+    { words: hometownWords, reply: "愛知です。" },
+    { words: ["誕生日"], reply: "XX月です。" },
+    { words: ["好き"], reply: "犬が好きです。" }
+];
+
+const hobbyRule = rules[1];
 console.log(hobbyRule);
 console.log(hobbyRule.reply);
 console.log(hobbyRule.words);
@@ -34,32 +47,25 @@ function addMessage(text, who) {
     //会話の箱に足す
     document.getElementById("log").appendChild(bubble);
 }
+function findReply(question) {
+    //ルールを1つずつ取り出す
+    for (const rule of rules) {
+        //もし質問が、そのルールのキーワードを含むなら
+        if (hasWord(question, rule.words)) {
+            //そのルールの返事を返す（残りのルールは調べない）
+            return rule.reply;
+        }
+    }
+    //どのルールにも当たらなければ、空の文字を返す
+    return "";
+}
 function answer() {
     const question = document.getElementById("question").value;
-    let message = "";
-    let who = "bot";
-    if (hasWord(question, hobbyWords)) {
-        message = "ゲームや絵を描くことです。";
-    } else if (hasWord(question, likegameWords)){
-        message = "カービィです。";
-    } else if (hasWord(question, yasumiWords)){
-        message = "家でゴロゴロしています。";    
-    } else if (hasWord(question, yumeijinWords)) {
-        message = "ジェラードンが好きです。";
-    } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
-        message = "ゴーヤは苦手です。";
-    } else if (hasWord(question, foodWords)) {
-        message = "寿司です。";
-    } else if (hasWord(question, likesusiWords)) {
-        message = "マグロです。";
-    } else if (hasWord(question, hometownWords)) {
-        message = "愛知です。";
-    } else if (question.includes("好き")) {
-        message = "犬が好きです。";
+        addMessage(question, "user");
+    const message = findReply(question);
+    if (message === "") {
+        addMessage("その質問には、まだ答えられません。", "bot unknown");
     } else {
-        message = "その質問には、まだ答えられません。";
-        who = "bot unknown";
+        addMessage(message, "bot");
     }
-    addMessage(question, "user");
-    addMessage(message, who);
 }
