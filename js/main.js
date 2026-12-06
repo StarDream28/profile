@@ -47,4 +47,8 @@ function answer() {
         replyBox.classList.add("unknown");
     }
     replyBox.textContent = message;
+     const bubble = document.createElement("p");
+    bubble.textContent = "タスタス：" + message;
+    bubble.classList.add("bubble");
+    document.getElementById("log").appendChild(bubble);   
 }
