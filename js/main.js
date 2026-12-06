@@ -7,6 +7,11 @@ const likesusiWords = ["寿司", "好きな寿司", "ネタ", "好きなネタ"]
 const hometownWords = ["出身", "どこから"];
 const yumeijinWords = ["好きな有名人", "好きな芸能人"]
 
+const hobbyRule = { words: hobbyWords, reply: "ゲームや絵を描くことです。" };
+console.log(hobbyRule);
+console.log(hobbyRule.reply);
+console.log(hobbyRule.words);
+
 function greet() {
     const name = document.getElementById("guest-name").value;
     document.getElementById("reply").textContent = name + "さん、こんにちは! 見ていないなら、”今の心情”の中も見てってね★";
@@ -57,6 +62,4 @@ function answer() {
     }
     addMessage(question, "user");
     addMessage(message, who);
-    //会話の箱に足す
-    document.getElementById("log").appendChild(bubble);   
 }
