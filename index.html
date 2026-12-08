@@ -24,18 +24,16 @@
     </p>
 
     <h2>趣味</h2>
-    <ul>
+    <ol>
         <li class="favorite">ゲーム</li>
         <li>絵を描くこと</li>
         <li>ものを集める</li>
-    </ul>
+    </ol>
+
 
     <h2 id="favorite-food">好きな食べ物</h2>
-    <ol>
-        <li class="favorite">寿司</li>
-        <li>スナック菓子</li>
-        <li>ラーメン</li>
-    </ol>
+    <div id="recommend"></div>
+
 
     <h2>今の心情</h2>
     <a href="test2.html">お気持ち</a>
@@ -70,7 +68,7 @@
     <form method="get">
         <dl>
             <dt><label for="name">お名前</label></dt>
-            <dd><input type="text" id="name" name="name"></dd>
+            <dd><input type="text" id="name" name="name" autocomplete="name"></dd>
             <dt>一番良かった所</dt>
         <dd>
             <label><input type="radio" name="best" value="photo">写真（

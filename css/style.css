@@ -82,3 +82,22 @@ header h1 { margin: 0; }
 .unknown {
     color: gray;
 }
+
+#recommend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 200px;
+    padding: 12px;
+    background-color: #98e0ff;
+    border-left: 6px solid #0998ff;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin: 0 0 8px 0;
+    color: #3c00e2;
+}

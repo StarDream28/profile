@@ -7,6 +7,30 @@ const likesusiWords = ["寿司", "好きな寿司", "ネタ", "好きなネタ"]
 const hometownWords = ["出身", "どこから"];
 const yumeijinWords = ["好きな有名人", "好きな芸能人"]
 
+const favorites = [
+    { name: "寿司", comment: "マグロはいくら食べても飽きません。" },
+    { name: "スナック菓子", comment: "ポテチはコーラと食べると悪魔的に美味しいです。" },
+    { name: "ラーメン", comment: "濃厚な豚骨ラーメンが美味しい（その時食べたいと思う味を食べるのが一番）。" },
+];
+
+const recommend = document.getElementById("recommend");
+
+for (const favorite of favorites) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = favorite.name;
+
+    const p = document.createElement("p");
+    p.textContent = favorite.comment;
+
+    card.appendChild(h3);
+    card.appendChild(p);
+
+    recommend.appendChild(card);
+}
+
 const rules = [
     { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "ゴーヤが苦手です。" },
     { words: hobbyWords, reply: "ゲームや絵を描くことです。" },
@@ -24,6 +48,7 @@ const hobbyRule = rules[1];
 console.log(hobbyRule);
 console.log(hobbyRule.reply);
 console.log(hobbyRule.words);
+console.log(favorites)
 
 function greet() {
     const name = document.getElementById("guest-name").value;
@@ -81,4 +106,4 @@ const weather = {
     }
 };
 console.log(weather.daily.temperature_2m_max[0]);
-console.log(weather.daily.temperature_2m_min[0]);
+console.log(weather.daily.temperature_2m_min[1]);
