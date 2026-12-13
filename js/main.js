@@ -71,6 +71,9 @@ function addMessage(text, who) {
     bubble.className = "bubble " + who;
     //会話の箱に足す
     document.getElementById("log").appendChild(bubble);
+    const log = document.getElementById("log");
+    log.scrollTop = log.scrollHeight;
+    
 }
 function findReply(question) {
     //ルールを1つずつ取り出す
