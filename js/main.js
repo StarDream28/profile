@@ -107,6 +107,12 @@ const weather = {
 };
 console.log(weather.daily.temperature_2m_max[0]);
 console.log(weather.daily.temperature_2m_min[1]);
+
+function showLength() {
+    const question = document.getElementById("question").value;
+    document.getElementById("char-count").textContent = question.length + "文字";
+}
+
 function send(event) {
     event.preventDefault();
     answer();
@@ -115,3 +121,4 @@ function send(event) {
 
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("aisatu-button").addEventListener("click", greet);
+document.getElementById("question").addEventListener("input", showLength);
