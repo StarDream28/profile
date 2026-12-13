@@ -107,3 +107,6 @@ const weather = {
 };
 console.log(weather.daily.temperature_2m_max[0]);
 console.log(weather.daily.temperature_2m_min[1]);
+
+document.getElementById("ask-button").addEventListener("click", answer);
+document.getElementById("aisatu-button").addEventListener("click", greet);
